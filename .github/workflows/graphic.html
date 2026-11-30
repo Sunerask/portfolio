@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphic Design Portfolio | Sunera Kariyawasam</title>
+  <meta name="description" content="Graphic Design Projects by Sunera Kariyawasam - Apparel Mockups, Branding, and Visual Assets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Dedicated Graphic Design Showcase Styles */
+    .gd-hero {
+      padding: 140px 0 60px;
+      text-align: center;
+    }
+
+    .gd-hero .hero-title {
+      max-width: 780px;
+      margin: 16px auto;
+    }
+
+    .gd-hero .hero-subtitle {
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .gd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .gd-project-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gd-project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .gd-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background-color: #808080;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gd-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gd-project-card:hover .gd-image-wrap img {
+      transform: scale(1.04);
+    }
+
+    .gd-zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+    }
+
+    .gd-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gd-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .gd-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .gd-card-body h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .gd-card-body p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Fullscreen Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 8, 20, 0.92);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 1050px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      max-height: 80vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #e2e8f0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -42px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Glow -->
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">&lt;</span>Sunera<span class="logo-accent">/&gt;</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Main Portfolio</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="index.html#contact" class="nav-link nav-btn">Contact</a>
+      </div>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="gd-hero">
+    <div class="container">
+      <div class="badge">
+        <span class="pulse-dot"></span> Creative Showcase
+      </div>
+      <h1 class="hero-title">
+        Graphic <span class="gradient-text">Design Projects</span>
+      </h1>
+      <p class="hero-subtitle">
+        A curated gallery of apparel mockups, society branding, and visual identity concepts designed for student organizations.
+      </p>
+      <div class="hero-actions" style="justify-content: center;">
+        <a href="index.html" class="btn btn-outline">
+          <i class="fa-solid fa-house"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects Gallery -->
+  <main>
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Apparel &amp; Branding</p>
+          <h2 class="section-title">Featured Designs</h2>
+        </div>
+
+        <div class="gd-grid">
+          <!-- Project 1 -->
+          <article class="card gd-project-card">
+            <div class="gd-image-wrap" onclick="openLightbox('TDRFXSRHJNTE.jpg', 'ESAG Official Polo Jersey — Crimson &amp; Charcoal Circuit Edition')">
+              <img src="TDRFXSRHJNTE.jpg" alt="ESAG Crimson and Charcoal Polo Shirt Mockup">
+              <span class="gd-zoom-hint"><i class="fa-solid fa-expand"></i> View Full</span>
+            </div>
+            <div class="gd-card-body">
+              <div class="gd-tags">
+                <span class="gd-tag">Apparel Design</span>
+                <span class="gd-tag">ESAG Galle</span>
+                <span class="gd-tag">Front &amp; Back Mockup</span>
+              </div>
+              <h3>ESAG Polo Jersey — Crimson &amp; Charcoal Edition</h3>
+              <p>
+                Custom polo jersey concept for the Engineering Student's Association Galle (ESAG), featuring a charcoal front torso with subtle vertical typography, crimson sleeves and collar, the ESAG emblem, and a PCB circuit-trace back graphic.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card gd-project-card">
+            <div class="gd-image-wrap" onclick="openLightbox('Untitled-1.jpg', 'ESAG Official Polo Jersey — Royal Blue, White &amp; Black Edition')">
+              <img src="Untitled-1.jpg" alt="ESAG Royal Blue, White, and Black Polo Shirt Mockup">
+              <span class="gd-zoom-hint"><i class="fa-solid fa-expand"></i> View Full</span>
+            </div>
+            <div class="gd-card-body">
+              <div class="gd-tags">
+                <span class="gd-tag">Apparel Design</span>
+                <span class="gd-tag">ESAG Galle</span>
+                <span class="gd-tag">Colorway Variant</span>
+              </div>
+              <h3>ESAG Polo Jersey — Royal Blue &amp; Monochrome Edition</h3>
+              <p>
+                Alternative geometric color-blocked polo design for ESAG combining crisp white, matte black, and royal blue accents with angled panel cuts and clean back typography.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close Preview">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Expanded Design Preview">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Sunera Kariyawasam. All Rights Reserved.</p>
+      <p class="footer-sub">Faculty of Engineering, University of Moratuwa</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function openLightbox(src, caption) {
+      const lightbox = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox' || event.target.closest('.lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

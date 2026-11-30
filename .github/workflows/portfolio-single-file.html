@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunera Kariyawasam | Engineering Undergraduate & Developer</title>
+  <meta name="description" content="Portfolio of Sunera Kariyawasam - Engineering Undergraduate at University of Moratuwa, Web Developer, and Content Creator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #0a0f1d;
+      --bg-secondary: #0f172a;
+      --bg-card: rgba(17, 26, 47, 0.75);
+      --bg-card-alt: #0c1427;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(56, 189, 248, 0.25);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #2563eb;
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    body { overflow-x: hidden; position: relative; min-height: 100vh; }
+    .glow-bg {
+      position: absolute; border-radius: 50%; filter: blur(140px);
+      z-index: -1; pointer-events: none; opacity: 0.5;
+    }
+    .glow-1 {
+      width: 450px; height: 450px;
+      background: radial-gradient(circle, #0284c7 0%, transparent 70%);
+      top: -50px; right: -50px;
+    }
+    .glow-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #1e40af 0%, transparent 70%);
+      top: 800px; left: -100px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 90px 0; position: relative; }
+    .bg-card-alt { background-color: var(--bg-secondary); }
+    .section-header { text-align: center; max-width: 650px; margin: 0 auto 50px auto; }
+    .section-tag {
+      color: var(--accent-cyan); text-transform: uppercase;
+      letter-spacing: 2px; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 2.2rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif;
+      color: #fff; letter-spacing: -0.5px;
+    }
+    .grid { display: grid; gap: 28px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      backdrop-filter: blur(12px); border-radius: 16px; padding: 32px;
+      transition: var(--transition); box-shadow: var(--card-shadow);
+    }
+    .card:hover {
+      transform: translateY(-4px); border-color: var(--border-glow);
+      box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.2);
+    }
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      transition: var(--transition); padding: 18px 0;
+    }
+    .navbar.scrolled {
+      background: rgba(10, 15, 29, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color); padding: 12px 0;
+    }
+    .nav-container {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem;
+      font-weight: 700; color: #fff; text-decoration: none;
+    }
+    .logo-accent { color: var(--accent-cyan); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-link {
+      color: var(--text-muted); text-decoration: none; font-weight: 500;
+      font-size: 0.95rem; transition: var(--transition);
+    }
+    .nav-link:hover { color: var(--accent-cyan); }
+    .nav-btn {
+      background: rgba(56, 189, 248, 0.1); color: var(--accent-cyan) !important;
+      border: 1px solid rgba(56, 189, 248, 0.3); padding: 8px 18px; border-radius: 8px;
+    }
+    .nav-btn:hover { background: var(--accent-cyan); color: #0b1120 !important; }
+    .mobile-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+    .hero { padding: 160px 0 100px 0; position: relative; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 50px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px;
+      border-radius: 999px; background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25); color: var(--accent-cyan);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 24px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; background-color: var(--accent-cyan);
+      border-radius: 50%; box-shadow: 0 0 10px var(--accent-cyan);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif; font-size: 3.4rem;
+      font-weight: 800; line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem; color: var(--text-muted); max-width: 580px; margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 16px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 12px 26px;
+      border-radius: 10px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      cursor: pointer; transition: var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #fff; border: none; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px); box-shadow: 0 8px 25px rgba(2, 132, 199, 0.5);
+    }
+    .btn-outline {
+      border: 1px solid var(--border-color); color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-cyan); color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.05);
+    }
+    .btn-block { width: 100%; justify-content: center; }
+    .hero-quick-info {
+      display: flex; flex-wrap: wrap; gap: 24px; color: var(--text-muted); font-size: 0.9rem;
+    }
+    .hero-quick-info .info-item { display: flex; align-items: center; gap: 8px; }
+    .hero-quick-info a { color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+    .hero-quick-info a:hover { color: var(--accent-cyan); }
+    .hero-visual { display: flex; justify-content: center; }
+    .avatar-card {
+      position: relative; width: 320px; height: 380px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border: 1px solid var(--border-color); border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+    .avatar-wrapper {
+      width: 220px; height: 220px; border-radius: 50%;
+      border: 4px solid var(--accent-cyan); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: #1e293b; box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+    }
+    .avatar-placeholder { font-size: 5rem; color: var(--accent-cyan); }
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+    .floating-badge {
+      position: absolute; background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border-color); backdrop-filter: blur(10px);
+      padding: 10px 16px; border-radius: 14px; display: flex;
+      align-items: center; gap: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .floating-badge i { color: var(--accent-cyan); font-size: 1.3rem; }
+    .floating-badge strong { display: block; font-size: 0.9rem; color: #fff; }
+    .floating-badge span { font-size: 0.75rem; color: var(--text-muted); }
+    .badge-top { top: 15px; left: -20px; }
+    .badge-bottom { bottom: 20px; right: -25px; }
+    .about-card h3, .competencies-card h3 { font-size: 1.4rem; margin-bottom: 18px; color: #fff; }
+    .quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+    .fact-box {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 16px; text-align: center;
+    }
+    .fact-number {
+      display: block; font-size: 1.4rem; font-weight: 800;
+      color: var(--accent-cyan); font-family: 'Space Grotesk', sans-serif;
+    }
+    .fact-label { font-size: 0.8rem; color: var(--text-muted); }
+    .competency-list { display: flex; flex-direction: column; gap: 16px; }
+    .competency-item {
+      display: flex; align-items: flex-start; gap: 16px; padding: 12px;
+      border-radius: 10px; background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent; transition: var(--transition);
+    }
+    .competency-item:hover {
+      border-color: rgba(56, 189, 248, 0.2); background: rgba(56, 189, 248, 0.04);
+    }
+    .competency-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1); color: var(--accent-cyan);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .competency-item h4 { font-size: 1rem; color: #fff; margin-bottom: 2px; }
+    .competency-item p { font-size: 0.85rem; color: var(--text-muted); }
+    .timeline {
+      max-width: 800px; margin: 0 auto; position: relative; padding-left: 36px;
+    }
+    .timeline::before {
+      content: ''; position: absolute; top: 10px; bottom: 10px; left: 10px; width: 2px;
+      background: linear-gradient(180deg, var(--accent-cyan) 0%, rgba(56, 189, 248, 0.1) 100%);
+    }
+    .timeline-item { position: relative; margin-bottom: 40px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-marker {
+      position: absolute; left: -32px; top: 6px; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--bg-primary);
+      border: 3px solid var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan);
+    }
+    .timeline-content {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      padding: 24px; border-radius: 14px; transition: var(--transition);
+    }
+    .timeline-content:hover { border-color: var(--border-glow); }
+    .timeline-date {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      color: var(--accent-cyan); background: rgba(56, 189, 248, 0.1);
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .timeline-title { font-size: 1.25rem; color: #fff; margin-bottom: 4px; }
+    .timeline-sub { font-size: 1rem; color: var(--text-muted); font-weight: 500; margin-bottom: 12px; }
+    .skill-card { text-align: left; }
+    .skill-icon-wrap {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1); color: var(--accent-cyan);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 18px;
+    }
+    .skill-card h3 { font-size: 1.25rem; margin-bottom: 6px; color: #fff; }
+    .level-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      padding: 4px 8px; border-radius: 6px; margin-bottom: 12px;
+    }
+    .level-badge.intermediate { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); }
+    .level-badge.advanced { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .level-badge.beginner { background: rgba(234, 179, 8, 0.15); color: #facc15; }
+    .skill-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; min-height: 48px; }
+    .skill-meter {
+      height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 99px; overflow: hidden;
+    }
+    .meter-bar { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); border-radius: 99px; }
+    .activity-card { display: flex; flex-direction: column; }
+    .activity-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .activity-year {
+      font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1); padding: 4px 10px; border-radius: 6px;
+    }
+    .activity-header i { font-size: 1.4rem; color: var(--text-muted); }
+    .activity-card h3 { font-size: 1.3rem; color: #fff; margin-bottom: 4px; }
+    .activity-org { font-size: 0.85rem; color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px; }
+    .activity-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+    .volunteer-card {
+      max-width: 800px; margin: 0 auto; background: var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: 16px;
+      padding: 32px; display: flex; gap: 28px; align-items: center;
+      box-shadow: var(--card-shadow); transition: var(--transition);
+    }
+    .volunteer-card:hover { border-color: var(--border-glow); transform: translateY(-3px); }
+    .volunteer-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(37, 99, 235, 0.2));
+      color: var(--accent-cyan); display: flex; align-items: center;
+      justify-content: center; font-size: 2rem; flex-shrink: 0;
+    }
+    .volunteer-meta { display: flex; gap: 10px; margin-bottom: 8px; }
+    .volunteer-year {
+      font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1); padding: 3px 8px; border-radius: 6px;
+    }
+    .volunteer-tag {
+      font-size: 0.8rem; color: #4ade80; background: rgba(34, 197, 94, 0.1);
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .volunteer-title { font-size: 1.4rem; color: #fff; margin-bottom: 2px; }
+    .volunteer-role { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px; }
+    .volunteer-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+    .contact-layout { align-items: flex-start; }
+    .contact-info-panel h3, .contact-form-panel h3 { font-size: 1.4rem; margin-bottom: 12px; color: #fff; }
+    .contact-info-panel p { color: var(--text-muted); margin-bottom: 28px; }
+    .contact-links { display: flex; flex-direction: column; gap: 16px; }
+    .contact-method {
+      display: flex; align-items: center; gap: 16px; padding: 16px;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 12px; text-decoration: none; color: var(--text-main);
+      transition: var(--transition);
+    }
+    .contact-method:hover { border-color: var(--accent-cyan); transform: translateX(4px); }
+    .method-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1); color: var(--accent-cyan);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .method-label {
+      display: block; font-size: 0.75rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .method-val { font-size: 0.95rem; color: #fff; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.85rem; font-weight: 600;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 14px; background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-color); border-radius: 8px;
+      color: #fff; font-family: inherit; font-size: 0.95rem; outline: none;
+      transition: var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent-cyan); box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+    .form-status { margin-top: 14px; font-size: 0.9rem; text-align: center; }
+    .footer { padding: 36px 0; border-top: 1px solid var(--border-color); text-align: center; }
+    .footer-content p { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-sub { font-size: 0.8rem; margin-top: 4px; color: #64748b; }
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-subtitle { margin: 0 auto 32px auto; }
+      .hero-actions { justify-content: center; }
+      .hero-quick-info { justify-content: center; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.5rem; }
+      .nav-links {
+        position: fixed; top: 70px; left: 0; width: 100%;
+        background: rgba(10, 15, 29, 0.98); backdrop-filter: blur(20px);
+        flex-direction: column; padding: 30px 24px;
+        border-bottom: 1px solid var(--border-color);
+        clip-path: circle(0% at top right); transition: clip-path 0.4s ease-in-out;
+      }
+      .nav-links.active { clip-path: circle(150% at top right); }
+      .mobile-toggle { display: block; }
+      .volunteer-card { flex-direction: column; text-align: center; }
+      .volunteer-meta { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo-accent">&lt;</span>Sunera<span class="logo-accent">/&gt;</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Activities</a>
+        <a href="#volunteering" class="nav-link">Volunteering</a>
+        <a href="#contact" class="nav-link nav-btn">Contact</a>
+      </div>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="pulse-dot"></span> Undergrad at University of Moratuwa
+        </div>
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">Sunera Kariyawasam</span>
+        </h1>
+        <p class="hero-subtitle">
+          Engineering Undergraduate at University of Moratuwa Faculty of Engineering, enthusiastic Web Developer, and Content Editor with a passion for problem-solving and technology.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Get in Touch
+          </a>
+          <a href="#skills" class="btn btn-outline">
+            <i class="fa-solid fa-code"></i> Explore Skills
+          </a>
+        </div>
+        <div class="hero-quick-info">
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Galle / Moratuwa, Sri Lanka</span>
+          </div>
+          <div class="info-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:sunerask2007@gmail.com">sunerask2007@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-card">
+          <div class="avatar-wrapper">
+            <div class="avatar-placeholder">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+          </div>
+          <div class="floating-badge badge-top">
+            <i class="fa-solid fa-laptop-code"></i>
+            <div>
+              <strong>Web Dev</strong>
+              <span>Intermediate</span>
+            </div>
+          </div>
+          <div class="floating-badge badge-bottom">
+            <i class="fa-solid fa-building-columns"></i>
+            <div>
+              <strong>UoM</strong>
+              <span>Faculty of Engineering</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About & Core Competencies Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Overview</p>
+          <h2 class="section-title">Core Competencies & Profile</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card about-card">
+            <h3>About Me</h3>
+            <p>
+              I am an ambitious engineering student at the prestigious Faculty of Engineering, University of Moratuwa, with an academic foundation built at Richmond College, Galle. Combining technical engineering rigor with creative skills in web development, graphic design, and written communication, I thrive in collaborative team environments and strategic problem solving.
+            </p>
+            <div class="quick-facts">
+              <div class="fact-box">
+                <span class="fact-number">2026+</span>
+                <span class="fact-label">UoM Engineering</span>
+              </div>
+              <div class="fact-box">
+                <span class="fact-number">7+ yrs</span>
+                <span class="fact-label">School Media & Societies</span>
+              </div>
+              <div class="fact-box">
+                <span class="fact-number">100%</span>
+                <span class="fact-label">Commitment</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card competencies-card">
+            <h3>Key Competencies</h3>
+            <div class="competency-list">
+              <div class="competency-item">
+                <div class="competency-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <div>
+                  <h4>Proficient in MS Office</h4>
+                  <p>Advanced documentation, data presentation, spreadsheets, and reporting.</p>
+                </div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon"><i class="fa-solid fa-language"></i></div>
+                <div>
+                  <h4>Advanced English Skills</h4>
+                  <p>Strong oral, editorial, article writing, and interpersonal communication capabilities.</p>
+                </div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                  <h4>Risk Assessment</h4>
+                  <p>Analytical approach to problem mitigation, safety evaluations, and operational planning.</p>
+                </div>
+              </div>
+              <div class="competency-item">
+                <div class="competency-icon"><i class="fa-solid fa-people-group"></i></div>
+                <div>
+                  <h4>Team Work & Collaboration</h4>
+                  <p>Proven track record of working effectively in committee organizing and group tasks.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section bg-card-alt" id="education">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Academic Journey</p>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2026 - Present</span>
+              <h3 class="timeline-title">Undergraduate - Faculty of Engineering</h3>
+              <h4 class="timeline-sub">University of Moratuwa</h4>
+              <p>
+                Pursuing engineering studies at Sri Lanka’s premier technological institution, developing deep analytical, mathematical, and engineering problem-solving capabilities.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2012 - 2025</span>
+              <h3 class="timeline-title">Primary & Secondary Education</h3>
+              <h4 class="timeline-sub">Richmond College, Galle</h4>
+              <p>
+                Completed secondary schooling with outstanding participation in academics, leadership roles, media broadcasting, and co-curricular societies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Capabilities</p>
+          <h2 class="section-title">Technical & Creative Skills</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card skill-card">
+            <div class="skill-icon-wrap"><i class="fa-solid fa-code"></i></div>
+            <h3>Web Development</h3>
+            <span class="level-badge intermediate">Intermediate Level</span>
+            <p>Front-end and full-web design, responsive layouts, modern HTML5/CSS3/JavaScript, and web interfaces.</p>
+            <div class="skill-meter">
+              <div class="meter-bar" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <div class="card skill-card">
+            <div class="skill-icon-wrap"><i class="fa-solid fa-pen-nib"></i></div>
+            <h3>English Editing & Writing</h3>
+            <span class="level-badge advanced">Advanced Level</span>
+            <p>Editorial writing, documentation, article authoring, proofreading, and clear academic & technical writing.</p>
+            <div class="skill-meter">
+              <div class="meter-bar" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <div class="card skill-card">
+            <div class="skill-icon-wrap"><i class="fa-solid fa-palette"></i></div>
+            <h3>Graphic Design</h3>
+            <span class="level-badge beginner">Beginner Level</span>
+            <p>Poster and asset design for societies, branding elements, typography, and visual digital content.</p>
+            <div class="skill-meter">
+              <div class="meter-bar" style="width: 45%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Extracurricular Section -->
+    <section class="section bg-card-alt" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Involvement</p>
+          <h2 class="section-title">Clubs & Co-Curricular Activities</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card activity-card">
+            <div class="activity-header">
+              <span class="activity-year">2024 - 2026</span>
+              <i class="fa-solid fa-broadcast-tower"></i>
+            </div>
+            <h3>Richmond Live</h3>
+            <p class="activity-org">Richmond College, Galle</p>
+            <p class="activity-desc">
+              Active contributor in school live broadcasting, media coverage, event streaming, and production operations for major institutional events.
+            </p>
+          </div>
+
+          <div class="card activity-card">
+            <div class="activity-header">
+              <span class="activity-year">2024</span>
+              <i class="fa-solid fa-atom"></i>
+            </div>
+            <h3>Science Society OC</h3>
+            <p class="activity-org">Richmond College, Galle</p>
+            <p class="activity-desc">
+              Served on the Organizing Committee (OC), coordinating science day competitions, logistical arrangements, and society activities.
+            </p>
+          </div>
+
+          <div class="card activity-card">
+            <div class="activity-header">
+              <span class="activity-year">2017 - 2024</span>
+              <i class="fa-solid fa-photo-film"></i>
+            </div>
+            <h3>Media Unit</h3>
+            <p class="activity-org">Richmond College, Galle</p>
+            <p class="activity-desc">
+              Seven-year tenure participating in photography, announcements, audio/visual setup, script writing, and documentation for school functions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Volunteering Section -->
+    <section class="section" id="volunteering">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Giving Back</p>
+          <h2 class="section-title">Volunteer Experience</h2>
+        </div>
+        <div class="volunteer-card">
+          <div class="volunteer-icon">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <div class="volunteer-details">
+            <div class="volunteer-meta">
+              <span class="volunteer-year">2026</span>
+              <span class="volunteer-tag">Community Outreach</span>
+            </div>
+            <h3 class="volunteer-title">Sasnaka Sansada</h3>
+            <h4 class="volunteer-role">Mathematics Volunteer Teacher</h4>
+            <p class="volunteer-desc">
+              Participated in teaching (G.C.E.) Ordinary Level (O/L) Mathematics to school students in Galle, helping students build conceptual clarity and confidence in solving mathematical problems ahead of national examinations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section bg-card-alt" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Let's Connect</p>
+          <h2 class="section-title">Get in Touch</h2>
+        </div>
+        <div class="grid grid-2 contact-layout">
+          <div class="contact-info-panel">
+            <h3>Contact Details</h3>
+            <p>
+              Feel free to reach out for collaborations, project opportunities, or academic discussions.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:sunerask2007@gmail.com" class="contact-method">
+                <div class="method-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <span class="method-label">Email</span>
+                  <strong class="method-val">sunerask2007@gmail.com</strong>
+                </div>
+              </a>
+              <a href="tel:0704244642" class="contact-method">
+                <div class="method-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <span class="method-label">Phone</span>
+                  <strong class="method-val">070 424 4642</strong>
+                </div>
+              </a>
+              <div class="contact-method">
+                <div class="method-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <span class="method-label">Location</span>
+                  <strong class="method-val">Galle / Moratuwa, Sri Lanka</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-panel card">
+            <h3>Send a Message</h3>
+            <form id="contact-form" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" required placeholder="john@example.com">
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" required placeholder="Hello Sunera, I'd like to get in touch..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+              <div id="form-status" class="form-status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Sunera Kariyawasam. All Rights Reserved.</p>
+      <p class="footer-sub">Faculty of Engineering, University of Moratuwa</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const navLinks = document.getElementById('nav-links');
+      const navLinkItems = document.querySelectorAll('.nav-link');
+
+      if (mobileToggle && navLinks) {
+        mobileToggle.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+          const icon = mobileToggle.querySelector('i');
+          if (icon) {
+            if (navLinks.classList.contains('active')) {
+              icon.classList.remove('fa-bars');
+              icon.classList.add('fa-xmark');
+            } else {
+              icon.classList.remove('fa-xmark');
+              icon.classList.add('fa-bars');
+            }
+          }
+        });
+
+        navLinkItems.forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = mobileToggle.querySelector('i');
+            if (icon) {
+              icon.classList.remove('fa-xmark');
+              icon.classList.add('fa-bars');
+            }
+          });
+        });
+      }
+
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      const cards = document.querySelectorAll('.card, .timeline-item, .volunteer-card');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(24px)';
+        card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+        revealObserver.observe(card);
+      });
+    });
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('form-status');
+
+      if (!name || !email || !message) {
+        status.style.color = '#ef4444';
+        status.textContent = 'Please fill out all fields.';
+        return;
+      }
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:sunerask2007@gmail.com?subject=${subject}&body=${body}`;
+
+      status.style.color = '#4ade80';
+      status.textContent = 'Opening your email client to send message...';
+      
+      setTimeout(() => {
+        document.getElementById('contact-form').reset();
+        status.textContent = 'Thank you! If your email client did not open, reach out directly to sunerask2007@gmail.com.';
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
